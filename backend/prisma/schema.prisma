@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  vehicles  Vehicle[]
+}
+
+model Vehicle {
+  id            Int           @id @default(autoincrement())
+  model         String
+  color         String
+  plate         String        @unique
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  userId        Int?
+  owner         User?         @relation(fields: [userId], references: [id])
+  assignments   VehicleSpot[]
+}
+
+model ParkingSpot {
+  id           Int           @id @default(autoincrement())
+  label        String        @unique
+  active       Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  assignments  VehicleSpot[]
+}
+
+model VehicleSpot {
+  id             Int          @id @default(autoincrement())
+  vehicleId      Int
+  parkingSpotId  Int
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  endedAt        DateTime?
+  feeCents       Int?
+
+  vehicle     Vehicle     @relation(fields: [vehicleId], references: [id])
+  parkingSpot ParkingSpot @relation(fields: [parkingSpotId], references: [id])
+}
