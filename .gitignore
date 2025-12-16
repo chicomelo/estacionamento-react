@@ -1,0 +1,45 @@
+# Root ignores
+.DS_Store
+Thumbs.db
+
+# Node / builds
+node_modules
+dist
+dist-ssr
+*.tsbuildinfo
+
+# Env
+.env
+.env.*.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editors/IDE
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Databases / Prisma
+dev.db
+dev.db-journal
+
+# Coverage
+coverage
+
+# Lockfiles backup
+package-lock.json.*
+
+# Build outputs by package
+backend/dist
+frontend/dist
