@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "verbatimModuleSyntax": false,
+    "jsx": "react-jsx",
+    "types": ["jest", "node"],
+    "moduleDetection": "force",
+    "target": "ES2022"
+  },
+  "include": ["src", "src/**/*.tsx", "src/**/*.ts", "src/__tests__/**/*.ts", "src/__tests__/**/*.tsx"]
+}
